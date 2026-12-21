@@ -1,0 +1,47 @@
+[package]
+name = "stocksense-backend"
+version = "0.1.0"
+edition = "2021"
+description = "StockSense Inventory & Replenishment Management Platform REST API"
+
+[lib]
+name = "stocksense_backend"
+path = "src/lib.rs"
+
+[[bin]]
+name = "stocksense-backend"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.7"
+async-trait = "0.1"
+tokio = { version = "1", features = ["full"] }
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls-ring",
+    "postgres",
+    "uuid",
+    "chrono",
+    "rust_decimal",
+    "migrate",
+    "macros",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+rust_decimal = { version = "1", features = ["serde"] }
+jsonwebtoken = "9"
+argon2 = "0.5"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+dotenvy = "0.15"
+thiserror = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+http = "1"
+
+[dev-dependencies]
+tower = { version = "0.4", features = ["util"] }
+http-body-util = "0.1"

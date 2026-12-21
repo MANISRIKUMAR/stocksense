@@ -1,0 +1,9 @@
+pub mod ai;
+pub mod dashboard;
+pub mod inventory;
+pub mod pagination;
+pub mod product;
+pub mod purchase_order;
+pub mod replenishment;
+pub mod store;
+pub mod user;
